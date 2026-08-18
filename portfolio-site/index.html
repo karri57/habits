@@ -5,85 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your Name — Portfolio</title>
 <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js" } }
+</script>
 </head>
 <body>
 
 <div class="scene-wrap" id="sceneWrap">
 
-  <!-- Background photo. Drop your real photo in as assets/macbook-photo.jpg
-       If it fails to load, a styled placeholder scene is shown instead. -->
-  <img id="photo" class="scene-photo" src="assets/macbook-photo.jpg" alt="MacBook on a bed in a bedroom">
+  <canvas id="webglCanvas"></canvas>
+  <div id="css3dContainer"></div>
 
-  <!-- Fallback placeholder scene, shown only if the photo above fails to load -->
-  <div class="scene-photo placeholder" id="placeholderScene" hidden style="display:none">
-    <div class="placeholder-laptop">
-      <div class="placeholder-screen"></div>
-      <div class="placeholder-base"></div>
+  <!-- The actual interactive desktop. This DOM subtree gets adopted into a
+       CSS3DObject by scene.js and positioned to exactly match the laptop
+       screen's inner bezel opening in the 3D scene. -->
+  <div class="desktop" id="desktop">
+
+    <div class="menubar">
+      <span class="menubar-glyph">◆</span>
+      <span class="menubar-item menubar-app">Finder</span>
+      <span class="menubar-item">File</span>
+      <span class="menubar-item">Edit</span>
+      <span class="menubar-item">View</span>
+      <span class="menubar-item">Go</span>
+      <span class="menubar-item">Window</span>
+      <span class="menubar-item">Help</span>
+      <span class="menubar-spacer"></span>
+      <span class="menubar-item" id="clock">12:00</span>
     </div>
-    <p class="placeholder-note">Drop your photo in as <code>assets/macbook-photo.jpg</code></p>
-  </div>
 
-  <!-- The corner-pinned "screen" overlay: a fixed 1280x800 virtual desktop
-       that gets warped with a matrix3d transform to sit on the laptop screen -->
-  <div class="screen-overlay" id="screenOverlay">
-    <div class="desktop" id="desktop">
-
-      <div class="menubar">
-        <span class="menubar-glyph">◆</span>
-        <span class="menubar-item menubar-app">Finder</span>
-        <span class="menubar-item">File</span>
-        <span class="menubar-item">Edit</span>
-        <span class="menubar-item">View</span>
-        <span class="menubar-item">Go</span>
-        <span class="menubar-item">Window</span>
-        <span class="menubar-item">Help</span>
-        <span class="menubar-spacer"></span>
-        <span class="menubar-item" id="clock">12:00</span>
-      </div>
-
-      <div class="desktop-icons" id="desktopIcons">
-        <button class="desktop-icon" data-app="about">
-          <span class="icon-glyph">🗒️</span>
-          <span class="icon-label">About Me</span>
-        </button>
-        <button class="desktop-icon" data-app="projects">
-          <span class="icon-glyph">📁</span>
-          <span class="icon-label">Projects</span>
-        </button>
-        <button class="desktop-icon" data-app="resume">
-          <span class="icon-glyph">📄</span>
-          <span class="icon-label">Resume</span>
-        </button>
-        <button class="desktop-icon" data-app="terminal">
-          <span class="icon-glyph">⌨️</span>
-          <span class="icon-label">Terminal</span>
-        </button>
-      </div>
-
-      <div class="windows-layer" id="windowsLayer"></div>
-
-      <div class="dock">
-        <button class="dock-icon" data-app="about" title="About Me"><span>🗒️</span></button>
-        <button class="dock-icon" data-app="projects" title="Projects"><span>📁</span></button>
-        <button class="dock-icon" data-app="resume" title="Resume"><span>📄</span></button>
-        <button class="dock-icon" data-app="terminal" title="Terminal"><span>⌨️</span></button>
-      </div>
-
+    <div class="desktop-icons" id="desktopIcons">
+      <button class="desktop-icon" data-app="about">
+        <span class="icon-glyph">🗒️</span>
+        <span class="icon-label">About Me</span>
+      </button>
+      <button class="desktop-icon" data-app="projects">
+        <span class="icon-glyph">📁</span>
+        <span class="icon-label">Projects</span>
+      </button>
+      <button class="desktop-icon" data-app="resume">
+        <span class="icon-glyph">📄</span>
+        <span class="icon-label">Resume</span>
+      </button>
+      <button class="desktop-icon" data-app="terminal">
+        <span class="icon-glyph">⌨️</span>
+        <span class="icon-label">Terminal</span>
+      </button>
     </div>
-  </div>
 
-  <!-- Calibration handles, only shown with ?calibrate=1 in the URL -->
-  <div class="calibrate-layer" id="calibrateLayer" hidden>
-    <svg class="calibrate-lines" id="calibrateLines"></svg>
-    <div class="calibrate-handle" data-corner="0" style="left:20%;top:34%"></div>
-    <div class="calibrate-handle" data-corner="1" style="left:80%;top:34%"></div>
-    <div class="calibrate-handle" data-corner="2" style="left:78%;top:54%"></div>
-    <div class="calibrate-handle" data-corner="3" style="left:22%;top:54%"></div>
-    <pre class="calibrate-output" id="calibrateOutput"></pre>
+    <div class="windows-layer" id="windowsLayer"></div>
+
+    <div class="dock">
+      <button class="dock-icon" data-app="about" title="About Me"><span>🗒️</span></button>
+      <button class="dock-icon" data-app="projects" title="Projects"><span>📁</span></button>
+      <button class="dock-icon" data-app="resume" title="Resume"><span>📄</span></button>
+      <button class="dock-icon" data-app="terminal" title="Terminal"><span>⌨️</span></button>
+    </div>
+
   </div>
 
 </div>
 
 <script src="script.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
