@@ -1,0 +1,385 @@
+:root {
+  --window-bg: #ececec;
+  --window-titlebar: #dedede;
+  --window-border: rgba(0, 0, 0, 0.15);
+  --accent: #0a84ff;
+  --text: #1d1d1f;
+  --dock-bg: rgba(255, 255, 255, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #05060a;
+  color: #eee;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------- Scene (photo + overlay) ---------- */
+
+.scene-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.scene-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene-photo.placeholder {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 20%, #2a2018 0%, #0c0a08 55%, #050403 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.placeholder-laptop {
+  width: 55%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.placeholder-screen {
+  width: 100%;
+  height: 78%;
+  background: #111;
+  border: 3px solid #3a3a3a;
+  border-radius: 6px;
+}
+
+.placeholder-base {
+  width: 112%;
+  height: 8%;
+  margin-top: -2px;
+  background: linear-gradient(#3a3a3a, #262626);
+  border-radius: 0 0 8px 8px;
+}
+
+.placeholder-note {
+  margin-top: 1.5rem;
+  color: #9a9a9a;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.placeholder-note code {
+  color: #d0d0d0;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* The overlay is a fixed 1280x800 virtual box, corner-pinned onto the
+   photo via a matrix3d transform computed in script.js */
+.screen-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 800px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+  background: #0e1116;
+}
+
+.desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 30% 20%, #3a6b8a 0%, transparent 55%),
+    linear-gradient(160deg, #1b2a3a 0%, #0d1420 60%, #05070c 100%);
+  user-select: none;
+  overflow: hidden;
+  font-size: 16px;
+}
+
+/* ---------- Menu bar ---------- */
+
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 30px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.menubar-glyph { font-size: 13px; }
+.menubar-app { font-weight: 700; }
+.menubar-spacer { flex: 1; }
+
+/* ---------- Desktop icons ---------- */
+
+.desktop-icons {
+  position: absolute;
+  top: 46px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1;
+}
+
+.desktop-icon {
+  background: none;
+  border: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 84px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.desktop-icon:hover,
+.desktop-icon:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+.icon-glyph { font-size: 34px; line-height: 1; }
+.icon-label { font-size: 12px; }
+
+/* ---------- Dock ---------- */
+
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  padding: 8px 14px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  z-index: 5;
+}
+
+.dock-icon {
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.12s ease;
+}
+
+.dock-icon:hover,
+.dock-icon:focus-visible {
+  transform: translateY(-8px) scale(1.1);
+  outline: none;
+}
+
+/* ---------- Windows ---------- */
+
+.windows-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.app-window {
+  position: absolute;
+  min-width: 320px;
+  min-height: 200px;
+  background: var(--window-bg);
+  border-radius: 10px;
+  border: 1px solid var(--window-border);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text);
+}
+
+.app-window.minimized { display: none; }
+
+.window-titlebar {
+  height: 34px;
+  background: var(--window-titlebar);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  cursor: grab;
+  flex: 0 0 auto;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.window-titlebar:active { cursor: grabbing; }
+
+.traffic-lights { display: flex; gap: 7px; }
+
+.tl-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tl-close { background: #ff5f57; }
+.tl-min { background: #febc2e; }
+.tl-zoom { background: #28c840; }
+
+.window-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 46px;
+}
+
+.window-body {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 24px;
+  font-size: 14px;
+  line-height: 1.55;
+  background: #fff;
+}
+
+.window-body h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.window-body h3 { font-size: 15px; }
+
+.window-body a { color: var(--accent); }
+
+.fill-in {
+  color: #a0522d;
+  background: #fff3e0;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* Projects list */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.project-card {
+  background: #f4f4f4;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.project-card:hover { background: #eaeaea; }
+.project-card .p-icon { font-size: 26px; }
+.project-card .p-title { font-weight: 600; font-size: 13px; margin-top: 6px; }
+.project-card .p-sub { font-size: 11px; color: #666; }
+
+/* Terminal */
+
+.terminal-window .window-body {
+  background: #101012;
+  color: #b7f7b7;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  padding: 14px;
+}
+
+.terminal-output { white-space: pre-wrap; }
+
+.terminal-input-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.terminal-prompt { color: #7fd0ff; }
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #b7f7b7;
+  font: inherit;
+}
+
+/* ---------- Calibration mode ---------- */
+
+.calibrate-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.calibrate-handle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: #ff2d55;
+  border: 2px solid #fff;
+  cursor: grab;
+}
+
+.calibrate-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.calibrate-output {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  background: rgba(0, 0, 0, 0.75);
+  color: #7fffa0;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+  .desktop-icons { top: 40px; right: 10px; gap: 12px; }
+  .icon-glyph { font-size: 26px; }
+  .icon-label { font-size: 10px; }
+}
