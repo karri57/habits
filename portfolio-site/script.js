@@ -70,10 +70,10 @@ function applyCornerPin(el, srcW, srcH, dstPercentPoints, containerW, containerH
    ========================================================================= */
 
 const DEFAULT_CORNERS = [
-  { x: 20, y: 34 }, // top-left
-  { x: 80, y: 34 }, // top-right
-  { x: 78, y: 54 }, // bottom-right
-  { x: 22, y: 54 }, // bottom-left
+  { x: 12.6, y: 38.6 }, // top-left
+  { x: 98.7, y: 36.4 }, // top-right
+  { x: 99.7, y: 63.6 }, // bottom-right
+  { x: 9.9, y: 64.2 }, // bottom-left
 ];
 
 const STORAGE_KEY = "macbook-portfolio-corners";
@@ -102,7 +102,7 @@ const placeholderScene = document.getElementById("placeholderScene");
 
 function showPlaceholder() {
   photo.style.display = "none";
-  placeholderScene.hidden = false;
+  placeholderScene.style.display = "flex";
 }
 
 // The <img> starts loading as soon as the HTML is parsed, so by the time
