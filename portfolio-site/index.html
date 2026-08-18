@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name — Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js" } }
+</script>
+</head>
+<body>
+
+<div class="scene-wrap" id="sceneWrap">
+
+  <canvas id="webglCanvas"></canvas>
+  <div id="css3dContainer"></div>
+
+  <!-- The actual interactive desktop. This DOM subtree gets adopted into a
+       CSS3DObject by scene.js and positioned to exactly match the laptop
+       screen's inner bezel opening in the 3D scene. -->
+  <div class="desktop" id="desktop">
+
+    <div class="menubar">
+      <span class="menubar-glyph">◆</span>
+      <span class="menubar-item menubar-app">Finder</span>
+      <span class="menubar-item">File</span>
+      <span class="menubar-item">Edit</span>
+      <span class="menubar-item">View</span>
+      <span class="menubar-item">Go</span>
+      <span class="menubar-item">Window</span>
+      <span class="menubar-item">Help</span>
+      <span class="menubar-spacer"></span>
+      <span class="menubar-item" id="clock">12:00</span>
+    </div>
+
+    <div class="desktop-icons" id="desktopIcons">
+      <button class="desktop-icon" data-app="about">
+        <span class="icon-glyph">🗒️</span>
+        <span class="icon-label">About Me</span>
+      </button>
+      <button class="desktop-icon" data-app="projects">
+        <span class="icon-glyph">📁</span>
+        <span class="icon-label">Projects</span>
+      </button>
+      <button class="desktop-icon" data-app="resume">
+        <span class="icon-glyph">📄</span>
+        <span class="icon-label">Resume</span>
+      </button>
+      <button class="desktop-icon" data-app="terminal">
+        <span class="icon-glyph">⌨️</span>
+        <span class="icon-label">Terminal</span>
+      </button>
+    </div>
+
+    <div class="windows-layer" id="windowsLayer"></div>
+
+    <div class="dock">
+      <button class="dock-icon" data-app="about" title="About Me"><span>🗒️</span></button>
+      <button class="dock-icon" data-app="projects" title="Projects"><span>📁</span></button>
+      <button class="dock-icon" data-app="resume" title="Resume"><span>📄</span></button>
+      <button class="dock-icon" data-app="terminal" title="Terminal"><span>⌨️</span></button>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
